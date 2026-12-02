@@ -55,7 +55,7 @@ if(player.tx!==null){const ax=player.tx-player.x,ay=player.ty-player.y,dist=Math
 if(dx||dy){const n=Math.hypot(dx,dy);player.x=clamp(player.x+dx/n*dt*3.1,.5,12.4);player.y=clamp(player.y+dy/n*dt*3.1,.5,12.4);player.walk+=dt*10;player.face=dx<0?-1:1}else if(player.tx===null&&Math.floor(t/700)%8===0){/* idle */}
 draw();raf=requestAnimationFrame(tick)}}
 function nearestStation(x,y){return stations.map(s=>({...s,dist:Math.hypot(s.x-x,s.y-y)})).sort((a,b)=>a.dist-b.dist)[0]}
-function moveToStation(id){const s=stations.find(x=>x.id===id);if(!s)return;player.tx=s.x;player.ty=s.y;const d=Math.hypot(s.x-player.x,s.y-player.y);if(d<.3)openStation(id);else player.pending=id}
+function moveToStation(id){const s=stations.find(x=>x.id===id);if(!s)return;const d=Math.hypot(s.x-player.x,s.y-player.y);if(d<.3){player.pending=null;player.tx=player.ty=null;openStation(id);return}player.pending=id;player.tx=s.x;player.ty=s.y}
 function checkArrival(){if(player.pending&&player.tx===null){const id=player.pending;player.pending=null;openStation(id)}}
 function openStation(id){if(id==='exam'){closeDialog();closeGame();if(typeof window.go==='function')window.go('variants');else location.hash='variants';return}
 const q=questions[id];if(!q)return;const done=save.done.includes(id);
