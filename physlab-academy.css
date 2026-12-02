@@ -1,0 +1,29 @@
+/* NEON ACADEMY expansion — campus RPG systems */
+#placademy-open{margin-left:8px;padding:8px 11px;border:1px solid #35666b;border-radius:8px;background:#10242a;color:#aee8df;font:700 10px system-ui;letter-spacing:.7px;cursor:pointer}
+#placademy{position:fixed;inset:0;z-index:1400;display:none;background:#070c12;color:#dcebea;font:14px/1.45 system-ui,sans-serif}
+#placademy.open{display:flex;flex-direction:column}
+.pa-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #25444a;background:#0b141c;gap:12px}
+.pa-brand{font-weight:800;letter-spacing:1.4px;color:#c5eee6}.pa-brand small{display:block;color:#729b99;font-size:9px;font-weight:500}
+.pa-actions{display:flex;gap:7px;align-items:center}.pa-btn,.pa-tab{border:1px solid #31545a;background:#102027;color:#c5e8e2;border-radius:8px;padding:8px 11px;cursor:pointer;font:600 11px system-ui}.pa-btn:hover,.pa-tab.active{border-color:#65c6b8;background:#163039}
+.pa-close{font-size:20px;padding:5px 12px}
+.pa-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;padding:12px;min-height:0;flex:1}
+.pa-stage{position:relative;min-height:390px;border:1px solid #23454b;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#18313a,#08121a 75%)}
+#pa-canvas{width:100%;height:100%;display:block;min-height:390px;touch-action:none}
+.pa-stage-label{position:absolute;left:14px;top:12px;pointer-events:none}.pa-stage-label small{display:block;color:#6da8a2;font:9px ui-monospace;letter-spacing:1px}.pa-stage-label b{font-size:15px}
+.pa-side{overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:0}
+.pa-card{border:1px solid #203f46;border-radius:11px;background:linear-gradient(145deg,#10212a,#0c161e);padding:13px}
+.pa-kicker{color:#70aaa4;font:9px ui-monospace;letter-spacing:1.4px}.pa-card h3{margin:5px 0 7px;font-size:15px}.pa-card p{color:#91aaa9;font-size:11px;margin:5px 0 9px}
+.pa-progress{height:5px;border-radius:5px;background:#20383d;overflow:hidden}.pa-progress i{display:block;height:100%;background:#58b9aa;width:0}
+.pa-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #1b353b}.pa-row:first-of-type{border-top:0}.pa-row b{font-size:11px}.pa-row small{display:block;color:#769391;font-size:9px}
+.pa-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pa-panel{display:none}.pa-panel.active{display:block}
+.pa-dialog{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#02070bd9;z-index:3}.pa-dialog.open{display:flex}
+.pa-dialogbox{width:min(540px,100%);max-height:88%;overflow:auto;border:1px solid #3b7776;border-radius:13px;background:#0d1b23;padding:19px;box-shadow:0 20px 70px #000b}
+.pa-dialogbox h2{margin:6px 0 10px;font-size:20px}.pa-dialogbox p{color:#a7bfbc;font-size:13px}
+.pa-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.pa-option{padding:10px;border:1px solid #31545a;border-radius:8px;background:#10242b;color:#d2e7e2;text-align:left;cursor:pointer}.pa-option.correct{border-color:#5bbd9e;background:#12332c}.pa-option.wrong{border-color:#bd6d68;background:#351e22}
+.pa-field{display:flex;flex-direction:column;gap:4px;margin:10px 0;color:#9bb8b4;font-size:11px}.pa-field input,.pa-field select{width:100%;accent-color:#58b9aa}
+.pa-result{padding:10px;border-radius:8px;background:#142b31;color:#c1e7de;font-size:12px}
+.pa-floor{display:flex;gap:6px;flex-wrap:wrap}.pa-floor button{flex:1}
+.pa-chips{display:flex;flex-wrap:wrap;gap:6px}.pa-chip{padding:5px 8px;border:1px solid #34565a;border-radius:20px;color:#b9d8d1;font-size:10px}
+@media(max-width:850px){.pa-layout{grid-template-columns:1fr;grid-template-rows:minmax(280px,1fr) auto;overflow:auto}.pa-stage{min-height:320px}.pa-side{max-height:42vh}.pa-head{padding:9px 11px}.pa-actions{gap:4px}.pa-btn{padding:7px}.pa-brand{font-size:12px}}
+@media(max-width:520px){.pa-options{grid-template-columns:1fr}.pa-head{align-items:flex-start}.pa-actions{flex-wrap:wrap;justify-content:flex-end}.pa-layout{padding:8px;gap:8px}}
