@@ -14,7 +14,7 @@ const root=document.createElement('div');root.id='plgame';root.innerHTML=`
 <div id="plgame-dialog"><div class="plgame-dialogbox" id="plgame-dialogbox"></div></div>`;
 document.body.append(launch,root);
 const canvas=$('plgame-canvas'),ctx=canvas.getContext('2d');
-const W=1000,H=650,iso=(x,y,z=0)=>({x:500+(x-y)*.72,y:300+(x+y)*.36-z});
+const W=1000,H=650,iso=(x,y,z=0)=>({x:500+(x-y)*34,y:110+(x+y)*17-z});
 const stations=[
 {id:'mechanics',x:2,y:2,name:'Реактор механики',short:'МЕХАНИКА',symbol:'↗',desc:'Испытай законы движения и энергии.',route:'simulations',color:'#37bdb6'},
 {id:'electric',x:9,y:2,name:'Энергоузел',short:'ЭЛЕКТРИЧЕСТВО',symbol:'ϟ',desc:'Запусти энергетическую сеть и проверь закон Ома.',route:'simulations',color:'#b18cf3'},
@@ -65,7 +65,7 @@ function closeGame(){root.classList.remove('open');document.body.style.overflow=
 launch.onclick=openGame;$('plgame-close').onclick=closeGame;$('plgame-dialog').addEventListener('click',e=>{if(e.target.id==='plgame-dialog')closeDialog()});
 document.addEventListener('keydown',e=>{if(!root.classList.contains('open'))return;if(e.key==='Escape'){if($('plgame-dialog').classList.contains('open'))closeDialog();else closeGame();return}const k=e.key.toLowerCase();if(['arrowup','w'].includes(k))keys.up=true;if(['arrowdown','s'].includes(k))keys.down=true;if(['arrowleft','a'].includes(k))keys.left=true;if(['arrowright','d'].includes(k))keys.right=true;if(['arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()});
 document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(['arrowup','w'].includes(k))keys.up=false;if(['arrowdown','s'].includes(k))keys.down=false;if(['arrowleft','a'].includes(k))keys.left=false;if(['arrowright','d'].includes(k))keys.right=false});
-canvas.addEventListener('pointerdown',e=>{if(!root.classList.contains('open'))return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;let hit=null;for(const s of stations){const p=iso(s.x,s.y,60);if(Math.abs(x-p.x)<58&&Math.abs(y-p.y)<47){hit=s;break}}if(hit){player.pending=hit.id;moveToStation(hit.id)}else{const gx=(x-500)/.72,gy=(y-300)/.36;const a=(gx+gy)/2,b=(gy-gx)/2;player.tx=clamp(a,.5,12.4);player.ty=clamp(b,.5,12.4);player.pending=null}});
+canvas.addEventListener('pointerdown',e=>{if(!root.classList.contains('open'))return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;let hit=null;for(const s of stations){const p=iso(s.x,s.y,60);if(Math.abs(x-p.x)<58&&Math.abs(y-p.y)<47){hit=s;break}}if(hit){player.pending=hit.id;moveToStation(hit.id)}else{const gx=(x-500)/34,gy=(y-110)/17;const a=(gx+gy)/2,b=(gy-gx)/2;player.tx=clamp(a,.5,12.4);player.ty=clamp(b,.5,12.4);player.pending=null}});
 $('plgame-quests').addEventListener('click',e=>{const b=e.target.closest('[data-station]');if(b){const s=stations.find(x=>x.id===b.dataset.station);if(s){player.pending=s.id;moveToStation(s.id);checkArrival()}}});
 root.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{const route=b.dataset.route;closeGame();location.hash=route});
 root.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
