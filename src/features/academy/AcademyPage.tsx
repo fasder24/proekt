@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, CircleHelp, Compass, DoorOpen, Gamepad2, GraduationCap, Map, MessageCircle, MoveUp, Radio, Shield, Sparkles, Trophy, X, Zap } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronUp, CircleHelp, Compass, DoorOpen, GraduationCap, Map, MessageCircle, MoveUp, Radio, Shield, Sparkles, Trophy, X, Zap } from "lucide-react";
 import { useGameStore } from "../../store/useGameStore";
 import "./academy.css";
 
