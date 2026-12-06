@@ -126,7 +126,7 @@ export default function AcademyPage() {
     let raf=0;let width=0,height=0;
     const resize=()=>{const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
     const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
-    const frame=()=>{tick.current+=.035;const k=keys.current;const dx=(Number(k.ArrowRight||k.d||k.D)-Number(k.ArrowLeft||k.a||k.A))+mobileDir.x;const dy=(Number(k.ArrowDown||k.s||k.S)-Number(k.ArrowUp||k.w||k.W))+mobileDir.y;if(dx||dy){const len=Math.hypot(dx,dy)||1;move(dx/len*.075,dy/len*.075);}renderWorld(ctx,width,height,player.current,floor,tick.current);const actor=ACTORS.filter(a=>a.floor===floor).find(a=>Math.hypot(a.x-player.current.x,a.y-player.current.y)<1.65)||null;setNearby(old=>old?.id===actor?.id?old:actor);raf=requestAnimationFrame(frame);};
+    const frame=()=>{tick.current+=.035;const k=keys.current;const arrowX=Number(k.ArrowRight)-Number(k.ArrowLeft);const arrowY=Number(k.ArrowDown)-Number(k.ArrowUp);const wasdX=Number(k.d||k.D)-Number(k.a||k.A);const wasdY=Number(k.s||k.S)-Number(k.w||k.W);const dx=arrowX+arrowY+wasdX+mobileDir.x;const dy=arrowY-arrowX+wasdY+mobileDir.y;if(dx||dy){const len=Math.hypot(dx,dy)||1;move(dx/len*.075,dy/len*.075);}renderWorld(ctx,width,height,player.current,floor,tick.current);const actor=ACTORS.filter(a=>a.floor===floor).find(a=>Math.hypot(a.x-player.current.x,a.y-player.current.y)<1.65)||null;setNearby(old=>old?.id===actor?.id?old:actor);raf=requestAnimationFrame(frame);};
     raf=requestAnimationFrame(frame);return()=>{cancelAnimationFrame(raf);observer.disconnect();};
   },[floor,move,mobileDir]);
   useEffect(()=>{const down=(e:KeyboardEvent)=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys.current[e.key]=true;if(e.key.toLowerCase()==="e"&&nearby)interact(nearby);if(e.key==="Escape"){setDialog(null);setAnswer(null);}};const up=(e:KeyboardEvent)=>{keys.current[e.key]=false;};window.addEventListener("keydown",down);window.addEventListener("keyup",up);return()=>{window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);};},[nearby,interact]);
@@ -147,7 +147,7 @@ export default function AcademyPage() {
           <button className="map-toggle" onClick={()=>setShowMap(!showMap)}><Map size={15}/>{showMap?"Скрыть карту":"Карта"}</button>
           {showMap&&<div className="mini-map"><div className="mini-map-grid"/><span className="map-you">●</span><b>ЦЕНТРАЛЬНЫЙ КАМПУС</b><small>Вы на {floor} этаже</small></div>}
         </div>
-        <div className="game-controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> перемещение</span><span><kbd>E</kbd> взаимодействие</span><span><kbd>ESC</kbd> закрыть диалог</span></div>
+        <div className="game-controls"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> перемещение</span><span><kbd>E</kbd> взаимодействие</span><span><kbd>ESC</kbd> закрыть диалог</span></div>
         <div className="academy-toast"><Radio size={14}/>{toast}</div>
       </section>
       <aside className="academy-side">
