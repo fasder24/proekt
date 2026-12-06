@@ -1,0 +1,19 @@
+/* PhysLab 2D Explorer — restrained graphite and aged brass */
+#pl2d-launch{position:fixed;right:24px;bottom:82px;z-index:90;border:1px solid #756545;background:#171811;color:#d7c79d;border-radius:999px;padding:13px 18px;font:700 11px/1.2 system-ui;letter-spacing:1px;box-shadow:0 12px 32px #0009;cursor:pointer}
+#pl2d-launch:hover{border-color:#b9a16d;transform:translateY(-2px)}
+#pl2d-overlay{position:fixed;inset:0;z-index:1100;display:none;background:#090b08;color:#e5e0d1;font:14px system-ui}
+#pl2d-overlay.open{display:flex;flex-direction:column}
+.pl2d-top{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;border-bottom:1px solid #373427;background:#11130e}
+.pl2d-top strong{letter-spacing:1.5px}.pl2d-top small{display:block;color:#9d967e;font-size:10px;letter-spacing:1px;margin-top:3px}
+.pl2d-close{background:#24251d;color:#e5e0d1;border:1px solid #514a37;border-radius:9px;padding:8px 13px;font-size:20px;cursor:pointer}
+.pl2d-main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;padding:14px;min-height:0;flex:1}
+.pl2d-scene{position:relative;min-height:380px;border:1px solid #39382c;border-radius:14px;overflow:hidden;background:#151811}
+#pl2d-canvas{display:block;width:100%;height:100%;min-height:380px;touch-action:pan-y}
+.pl2d-hint{position:absolute;left:14px;bottom:12px;padding:7px 10px;border:1px solid #514a37;border-radius:7px;background:#11130edc;color:#b8ad8d;font-size:10px}
+.pl2d-panel{border:1px solid #39382c;border-radius:14px;background:#141710;padding:17px;overflow:auto}
+.pl2d-panel h2{font-size:20px;margin:0 0 7px}.pl2d-panel p{color:#aaa894;font-size:12px;line-height:1.55}
+.pl2d-tag{font-size:9px;letter-spacing:1.6px;color:#b49b65}.pl2d-control{margin:17px 0}.pl2d-control label{display:flex;justify-content:space-between;color:#c6c1af;font-size:12px;margin-bottom:8px}.pl2d-control output{color:#d8c38d;font-variant-numeric:tabular-nums}.pl2d-control input{width:100%;accent-color:#b39a63}
+.pl2d-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.pl2d-buttons button{border:1px solid #62563b;background:#242319;color:#e0d1a7;padding:9px 12px;border-radius:8px;cursor:pointer}
+.pl2d-readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.pl2d-read{background:#1b1e16;border:1px solid #353529;border-radius:8px;padding:10px}.pl2d-read small{display:block;color:#8f907d;font-size:9px}.pl2d-read b{display:block;margin-top:5px;color:#e0d1a7;font-size:15px}
+.pl2d-nav{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}.pl2d-nav button{background:#171a13;border:1px solid #45402e;color:#bdb69e;padding:9px 13px;border-radius:8px;cursor:pointer}.pl2d-nav button.active{border-color:#aa925e;color:#e0d0a6}
+@media(max-width:760px){.pl2d-main{grid-template-columns:1fr;overflow:auto}.pl2d-scene,#pl2d-canvas{min-height:300px;height:300px}.pl2d-panel{overflow:visible}.pl2d-top{padding:10px 13px}}
