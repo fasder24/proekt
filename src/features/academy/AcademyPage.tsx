@@ -6,10 +6,10 @@ import "./academy.css";
 type Point = { x: number; y: number };
 type Actor = { id: string; name: string; role: string; x: number; y: number; floor: number; color: string; kind: "npc" | "boss" };
 const ACTORS: Actor[] = [
-  { id: "prof", name: "Профессор Вектор", role: "Наставник", x: 7.2, y: 6.2, floor: 1, color: "#55d9e8", kind: "npc" },
-  { id: "nova", name: "Нова", role: "Студентка", x: 14.4, y: 8.1, floor: 1, color: "#b58cff", kind: "npc" },
-  { id: "keeper", name: "Страж инерции", role: "Испытание", x: 15.1, y: 10.2, floor: 2, color: "#ff9a68", kind: "boss" },
-  { id: "tech", name: "Техник Ион", role: "Инженер", x: 6.4, y: 11.4, floor: 2, color: "#8ed5a9", kind: "npc" },
+  { id: "prof", name: "Профессор Вектор", role: "Наставник", x: 7.2, y: 6.2, floor: 1, color: "#b69a62", kind: "npc" },
+  { id: "nova", name: "Нова", role: "Студентка", x: 14.4, y: 8.1, floor: 1, color: "#9c8860", kind: "npc" },
+  { id: "keeper", name: "Страж инерции", role: "Испытание", x: 15.1, y: 10.2, floor: 2, color: "#b78c54", kind: "boss" },
+  { id: "tech", name: "Техник Ион", role: "Инженер", x: 6.4, y: 11.4, floor: 2, color: "#9a8b65", kind: "npc" },
 ];
 const TILE_W = 64;
 const TILE_H = 32;
@@ -30,8 +30,8 @@ function diamond(ctx: CanvasRenderingContext2D, x: number, y: number, fill: stri
 function box(ctx: CanvasRenderingContext2D, p: {x:number;y:number}, width: number, depth: number, height: number, color: string) {
   const a={x:p.x,y:p.y}, b={x:p.x+width*TILE_W/2,y:p.y+width*TILE_H/2}, c={x:p.x+(width-depth)*TILE_W/2,y:p.y+(width+depth)*TILE_H/2}, d={x:p.x-depth*TILE_W/2,y:p.y+depth*TILE_H/2};
   ctx.beginPath(); ctx.moveTo(a.x,a.y-height); ctx.lineTo(b.x,b.y-height+width*TILE_H/2); ctx.lineTo(c.x,c.y-height+(width+depth)*TILE_H/2); ctx.lineTo(d.x,d.y-height+depth*TILE_H/2); ctx.closePath(); ctx.fillStyle=color; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(b.x,b.y-height+width*TILE_H/2); ctx.lineTo(c.x,c.y-height+(width+depth)*TILE_H/2); ctx.lineTo(c.x,c.y+(width+depth)*TILE_H/2); ctx.lineTo(b.x,b.y+width*TILE_H/2); ctx.closePath(); ctx.fillStyle="#101b2b"; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(d.x,d.y-height+depth*TILE_H/2); ctx.lineTo(c.x,c.y-height+(width+depth)*TILE_H/2); ctx.lineTo(c.x,c.y+(width+depth)*TILE_H/2); ctx.lineTo(d.x,d.y+depth*TILE_H/2); ctx.closePath(); ctx.fillStyle="#17283a"; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(b.x,b.y-height+width*TILE_H/2); ctx.lineTo(c.x,c.y-height+(width+depth)*TILE_H/2); ctx.lineTo(c.x,c.y+(width+depth)*TILE_H/2); ctx.lineTo(b.x,b.y+width*TILE_H/2); ctx.closePath(); ctx.fillStyle="#17130d"; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(d.x,d.y-height+depth*TILE_H/2); ctx.lineTo(c.x,c.y-height+(width+depth)*TILE_H/2); ctx.lineTo(c.x,c.y+(width+depth)*TILE_H/2); ctx.lineTo(d.x,d.y+depth*TILE_H/2); ctx.closePath(); ctx.fillStyle="#211a10"; ctx.fill();
   ctx.strokeStyle="rgba(105,218,232,.32)";ctx.lineWidth=1;ctx.stroke();
   ctx.fillStyle="rgba(88,219,235,.22)";ctx.fillRect(p.x-4,p.y-height+12,Math.max(12,width*13),2);
 }
@@ -40,27 +40,27 @@ function drawActor(ctx: CanvasRenderingContext2D, actor: Actor, p: {x:number;y:n
   ctx.fillStyle="rgba(0,0,0,.38)";ctx.beginPath();ctx.ellipse(p.x,p.y+3,13,6,0,0,Math.PI*2);ctx.fill();
   if (actor.kind==="boss") {
     ctx.shadowColor=actor.color;ctx.shadowBlur=18+Math.sin(pulse)*5;
-    ctx.fillStyle="#202a3d";ctx.beginPath();ctx.ellipse(p.x,p.y-24,19,25,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#2b2418";ctx.beginPath();ctx.ellipse(p.x,p.y-24,19,25,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle=actor.color;ctx.beginPath();ctx.moveTo(p.x-13,p.y-39);ctx.lineTo(p.x-22,p.y-55);ctx.lineTo(p.x-5,p.y-48);ctx.lineTo(p.x+4,p.y-61);ctx.lineTo(p.x+17,p.y-40);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#fff0df";ctx.fillRect(p.x-8,p.y-29,5,3);ctx.fillRect(p.x+4,p.y-29,5,3);
+    ctx.fillStyle="#e8d8b9";ctx.fillRect(p.x-8,p.y-29,5,3);ctx.fillRect(p.x+4,p.y-29,5,3);
   } else {
-    ctx.fillStyle=isPlayer?"#58dce8":actor.color;ctx.shadowColor=isPlayer?"#58dce8":actor.color;ctx.shadowBlur=11;
+    ctx.fillStyle=isPlayer?"#b99b5f":actor.color;ctx.shadowColor=isPlayer?"#b99b5f":actor.color;ctx.shadowBlur=11;
     ctx.beginPath();ctx.moveTo(p.x-10,p.y-30);ctx.lineTo(p.x+10,p.y-30);ctx.lineTo(p.x+13,p.y-8);ctx.lineTo(p.x-13,p.y-8);ctx.closePath();ctx.fill();
-    ctx.shadowBlur=3;ctx.fillStyle="#e8c9b0";ctx.beginPath();ctx.arc(p.x,p.y-39,9,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=isPlayer?"#eafcff":"#182538";ctx.fillRect(p.x-9,p.y-47,18,5);
-    ctx.fillStyle="#d9f7fa";ctx.fillRect(p.x-7,p.y-12,5,12);ctx.fillRect(p.x+3,p.y-12,5,12);
+    ctx.shadowBlur=3;ctx.fillStyle="#d8c59a";ctx.beginPath();ctx.arc(p.x,p.y-39,9,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=isPlayer?"#f2e6c8":"#241e14";ctx.fillRect(p.x-9,p.y-47,18,5);
+    ctx.fillStyle="#d8c59a";ctx.fillRect(p.x-7,p.y-12,5,12);ctx.fillRect(p.x+3,p.y-12,5,12);
   }
   if (!isPlayer) {
     ctx.shadowBlur=0;ctx.font="600 10px Inter, sans-serif";const width=ctx.measureText(actor.name).width+18;
     ctx.fillStyle="rgba(5,12,22,.88)";ctx.beginPath();ctx.roundRect(p.x-width/2,p.y-76,width,20,6);ctx.fill();
-    ctx.strokeStyle=actor.color+"88";ctx.stroke();ctx.fillStyle="#e8f6ff";ctx.textAlign="center";ctx.fillText(actor.name,p.x,p.y-62);
+    ctx.strokeStyle=actor.color+"88";ctx.stroke();ctx.fillStyle="#e8dfcc";ctx.textAlign="center";ctx.fillText(actor.name,p.x,p.y-62);
     ctx.fillStyle=actor.color;ctx.font="8px monospace";ctx.fillText(actor.role.toUpperCase(),p.x,p.y-82);
   }
   ctx.restore();
 }
 function renderWorld(ctx: CanvasRenderingContext2D, w: number, h: number, player: Point, floor: number, tick: number) {
   ctx.clearRect(0,0,w,h);
-  const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#08121f");bg.addColorStop(1,"#0b1725");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#0a0907");bg.addColorStop(1,"#0e0c09");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   const cx=(player.x-player.y)*TILE_W/2, cy=(player.x+player.y)*TILE_H/2;
   const project=(x:number,y:number)=>iso(x,y,cx,cy,w,h);
   ctx.save();
@@ -68,26 +68,26 @@ function renderWorld(ctx: CanvasRenderingContext2D, w: number, h: number, player
   const glow=ctx.createRadialGradient(w*.52,h*.46,10,w*.52,h*.46,w*.62);glow.addColorStop(0,"rgba(34,111,137,.15)");glow.addColorStop(1,"rgba(4,10,18,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   for(let y=0;y<18;y++) for(let x=0;x<23;x++) {
     const p=project(x,y);const zone=(x>5&&x<12&&y>4&&y<11)||(x>12&&y>6&&y<13);
-    const base=floor===1?(zone?"#14283a":"#101f30"):(zone?"#1a263a":"#121d30");
+    const base=floor===1?(zone?"#211a10":"#17130d"):(zone?"#241e14":"#17140e");
     diamond(ctx,p.x,p.y,base,zone?"rgba(82,199,218,.18)":"rgba(83,135,165,.10)");
     if ((x+y)%7===0) {ctx.fillStyle="rgba(83,207,224,.16)";ctx.fillRect(p.x-1,p.y-1,2,2);}
   }
   // Raised academy wings and laboratories.
   const buildings=floor===1?[
-    {x:3,y:2,w:2.3,d:2.1,z:48,c:"#21364a"},
-    {x:17,y:2.6,w:2.2,d:2.1,z:55,c:"#1b3448"},
-    {x:9.2,y:12.3,w:2.2,d:1.5,z:42,c:"#26344b"},
-  ]:[{x:3,y:3,w:2.3,d:2.2,z:50,c:"#28344c"},{x:17,y:3,w:2.2,d:2.1,z:52,c:"#26324a"},{x:9,y:12,w:2.4,d:2,z:58,c:"#253c4c"}];
+    {x:3,y:2,w:2.3,d:2.1,z:48,c:"#292216"},
+    {x:17,y:2.6,w:2.2,d:2.1,z:55,c:"#251f14"},
+    {x:9.2,y:12.3,w:2.2,d:1.5,z:42,c:"#2b2418"},
+  ]:[{x:3,y:3,w:2.3,d:2.2,z:50,c:"#2b2418"},{x:17,y:3,w:2.2,d:2.1,z:52,c:"#292216"},{x:9,y:12,w:2.4,d:2,z:58,c:"#302718"}];
   buildings.forEach(b=>{const p=project(b.x,b.y);box(ctx,p,b.w,b.d,b.z,b.c);});
   // Lab equipment, planters and glowing terminals.
   const props=[{x:6.0,y:9.0,t:"terminal"},{x:12.8,y:5.0,t:"plant"},{x:18.4,y:10.4,t:"terminal"},{x:8.2,y:14.7,t:"plant"},{x:14.0,y:13.8,t:"plant"},{x:5.2,y:6.8,t:"bench"}];
-  props.forEach(o=>{if(floor===2&&o.t==="bench")return;const p=project(o.x,o.y);if(o.t==="plant"){ctx.fillStyle="#253b40";ctx.fillRect(p.x-4,p.y-8,8,9);ctx.fillStyle="#2f826e";ctx.beginPath();ctx.arc(p.x,p.y-17,10,0,Math.PI*2);ctx.fill();ctx.fillStyle="#73d6ad";ctx.beginPath();ctx.arc(p.x-4,p.y-20,4,0,Math.PI*2);ctx.fill();}else if(o.t==="terminal"){ctx.fillStyle="#1d3447";ctx.fillRect(p.x-8,p.y-30,16,26);ctx.fillStyle="#64dce9";ctx.shadowColor="#64dce9";ctx.shadowBlur=12;ctx.fillRect(p.x-5,p.y-26,10,12);ctx.shadowBlur=0;ctx.fillStyle="#486477";ctx.fillRect(p.x-10,p.y-4,20,4);}else{ctx.fillStyle="#263b4d";ctx.fillRect(p.x-15,p.y-9,30,5);ctx.fillRect(p.x-12,p.y-4,3,8);ctx.fillRect(p.x+9,p.y-4,3,8);}});
+  props.forEach(o=>{if(floor===2&&o.t==="bench")return;const p=project(o.x,o.y);if(o.t==="plant"){ctx.fillStyle="#302819";ctx.fillRect(p.x-4,p.y-8,8,9);ctx.fillStyle="#74613a";ctx.beginPath();ctx.arc(p.x,p.y-17,10,0,Math.PI*2);ctx.fill();ctx.fillStyle="#b59a62";ctx.beginPath();ctx.arc(p.x-4,p.y-20,4,0,Math.PI*2);ctx.fill();}else if(o.t==="terminal"){ctx.fillStyle="#282113";ctx.fillRect(p.x-8,p.y-30,16,26);ctx.fillStyle="#b89a5d";ctx.shadowColor="#b89a5d";ctx.shadowBlur=12;ctx.fillRect(p.x-5,p.y-26,10,12);ctx.shadowBlur=0;ctx.fillStyle="#806b43";ctx.fillRect(p.x-10,p.y-4,20,4);}else{ctx.fillStyle="#263b4d";ctx.fillRect(p.x-15,p.y-9,30,5);ctx.fillRect(p.x-12,p.y-4,3,8);ctx.fillRect(p.x+9,p.y-4,3,8);}});
   // Elevator portal.
-  const lift=project(20,8);ctx.fillStyle="#142f40";ctx.fillRect(lift.x-13,lift.y-54,26,50);ctx.strokeStyle="#5ad9e8";ctx.lineWidth=2;ctx.strokeRect(lift.x-13,lift.y-54,26,50);ctx.fillStyle="rgba(83,220,235,.25)";ctx.fillRect(lift.x-8,lift.y-48,16,39);ctx.fillStyle="#8df2f4";ctx.fillRect(lift.x-2,lift.y-30,4,4);
+  const lift=project(20,8);ctx.fillStyle="#142f40";ctx.fillRect(lift.x-13,lift.y-54,26,50);ctx.strokeStyle="#5ad9e8";ctx.lineWidth=2;ctx.strokeRect(lift.x-13,lift.y-54,26,50);ctx.fillStyle="rgba(83,220,235,.25)";ctx.fillRect(lift.x-8,lift.y-48,16,39);ctx.fillStyle="#d0b477";ctx.fillRect(lift.x-2,lift.y-30,4,4);
   // Actors are sorted by depth so they pass behind/over props naturally.
   const actors=ACTORS.filter(a=>a.floor===floor).map(a=>({a,p:project(a.x,a.y),depth:a.x+a.y})).sort((a,b)=>a.depth-b.depth);
   actors.forEach(({a,p})=>drawActor(ctx,a,p,false,tick));
-  const pp=project(player.x,player.y);drawActor(ctx,{id:"player",name:"Ты",role:"Исследователь",...player,floor,color:"#5de3ee",kind:"npc"},pp,true,tick);
+  const pp=project(player.x,player.y);drawActor(ctx,{id:"player",name:"Ты",role:"Исследователь",...player,floor,color:"#c0a568",kind:"npc"},pp,true,tick);
   // Location markers.
   const markers=[{x:7,y:6,label:"A"},{x:15,y:10,label:"!"}];
   markers.forEach(m=>{const p=project(m.x,m.y);ctx.strokeStyle="rgba(102,225,237,.45)";ctx.beginPath();ctx.arc(p.x,p.y-48,10+Math.sin(tick*2)*2,0,Math.PI*2);ctx.stroke();});
