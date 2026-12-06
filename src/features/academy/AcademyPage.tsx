@@ -100,6 +100,7 @@ export default function AcademyPage() {
   const keys=useRef<Record<string,boolean>>({});
   const tick=useRef(0);
   const [floor,setFloor]=useState(1);
+  const [position,setPosition]=useState<Point>({x:11.2,y:8.2});
   const [dialog,setDialog]=useState<Dialog|null>(null);
   const [answer,setAnswer]=useState<number|null>(null);
   const [toast,setToast]=useState("Добро пожаловать в академию");
@@ -111,6 +112,7 @@ export default function AcademyPage() {
     {id:"welcome",title:"Первый день в академии",desc:"Познакомься с профессором Вектором",xp:40,done:completed.includes("welcome")},
     {id:"nova",title:"Сигнал от Новы",desc:"Поговори со студенткой у лаборатории",xp:55,done:completed.includes("nova")},
     {id:"inertia",title:"Испытание инерции",desc:"Победи Стража инерции на втором этаже",xp:100,done:completed.includes("inertia")},
+    {id:"energy",title:"Энергия мастерской",desc:"Реши задачу техника Иона",xp:70,done:completed.includes("energy")},
   ],[completed]);
   const activeQuest=quests.find(q=>!q.done);
   const finishQuest=useCallback((id:string,reward:number)=>{completeQuest(id,reward);setToast("Задание выполнено · +"+reward+" XP");setDialog(null);setAnswer(null);},[completeQuest]);
@@ -118,7 +120,7 @@ export default function AcademyPage() {
     if(actor.id==="prof") setDialog({title:"Профессор Вектор",subtitle:"НАСТАВНИК · КАФЕДРА МЕХАНИКИ",lines:["Добро пожаловать в NEON ACADEMY. Здесь физика — не набор формул, а инструмент, который меняет мир.","Начнём с простого: найди закономерность, проверь её в эксперименте и только потом делай вывод."],kind:"story",questId:"welcome",reward:40});
     else if(actor.id==="nova") setDialog({title:"Нова",subtitle:"СТУДЕНТКА · ЛАБОРАТОРНЫЙ КОРПУС",lines:["Эй, новичок! Я пытаюсь запустить старый импульсный ускоритель.","Профессор сказал, что сначала нужно вспомнить связь импульса с массой и скоростью."],kind:"quiz",question:"Как вычисляется импульс тела?",answers:["p = mv","p = m / v","p = F / t"],correct:0,explanation:"Импульс тела равен произведению массы на скорость: p = mv.",questId:"nova",reward:55});
     else if(actor.id==="keeper") setDialog({title:"Страж инерции",subtitle:"БОЕВОЕ ИСПЫТАНИЕ · УРОВЕНЬ 02",lines:["СИСТЕМА ОБНАРУЖИЛА НАРУШЕНИЕ ЗАКОНА ИНЕРЦИИ.","Докажи, что понимаешь механику. Ошибка активирует контратаку."],kind:"quiz",question:"Почему пассажир наклоняется вперёд при резком торможении автобуса?",answers:["Тело сохраняет прежнюю скорость по инерции","На пассажира начинает действовать дополнительная сила вперёд","Масса пассажира уменьшается"],correct:0,explanation:"По инерции тело стремится сохранять свою скорость. При торможении автобуса тело пассажира продолжает движение вперёд.",questId:"inertia",reward:100});
-    else setDialog({title:"Техник Ион",subtitle:"ИНЖЕНЕРНЫЙ ОТСЕК",lines:["Лифты академии работают на резервном питании. На третьем этаже скоро откроется мастерская.","Загляни позже — там будут практические задачи по электричеству."],kind:"story"});
+    else setDialog({title:"Техник Ион",subtitle:"ИНЖЕНЕРНЫЙ ОТСЕК · ЭНЕРГЕТИКА",lines:["Наконец-то помощь! Я восстанавливаю питание мастерской. Для запуска нужно проверить, как работа связана с изменением энергии.","Реши контрольный вопрос — и я открою тебе доступ к энергетическому сектору."],kind:"quiz",question:"Какую работу совершает сила 10 Н на пути 3 м, если направление силы совпадает с движением?",answers:["30 Дж","13 Дж","0,3 Дж"],correct:0,explanation:"При совпадении направлений A = F · s = 10 · 3 = 30 Дж.",questId:"energy",reward:70});
   },[]);
   const move=useCallback((dx:number,dy:number)=>{const p=player.current;const nx=clamp(p.x+dx,0.7,21.3),ny=clamp(p.y+dy,0.7,16.3);if(!blocked(nx,ny,floor)){p.x=nx;p.y=ny;}},[floor]);
   useEffect(()=>{
@@ -126,26 +128,26 @@ export default function AcademyPage() {
     let raf=0;let width=0,height=0;
     const resize=()=>{const rect=canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
     const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
-    const frame=()=>{tick.current+=.035;const k=keys.current;const arrowX=Number(k.ArrowRight)-Number(k.ArrowLeft);const arrowY=Number(k.ArrowDown)-Number(k.ArrowUp);const wasdX=Number(k.d||k.D)-Number(k.a||k.A);const wasdY=Number(k.s||k.S)-Number(k.w||k.W);const dx=arrowX+arrowY+wasdX+mobileDir.x;const dy=arrowY-arrowX+wasdY+mobileDir.y;if(dx||dy){const len=Math.hypot(dx,dy)||1;move(dx/len*.075,dy/len*.075);}renderWorld(ctx,width,height,player.current,floor,tick.current);const actor=ACTORS.filter(a=>a.floor===floor).find(a=>Math.hypot(a.x-player.current.x,a.y-player.current.y)<1.65)||null;setNearby(old=>old?.id===actor?.id?old:actor);raf=requestAnimationFrame(frame);};
+    const frame=()=>{tick.current+=.035;const k=keys.current;const arrowX=Number(k.ArrowRight)-Number(k.ArrowLeft);const arrowY=Number(k.ArrowDown)-Number(k.ArrowUp);const wasdX=Number(k.d||k.D)-Number(k.a||k.A);const wasdY=Number(k.s||k.S)-Number(k.w||k.W);const dx=arrowX+arrowY+wasdX+mobileDir.x;const dy=arrowY-arrowX+wasdY+mobileDir.y;if(dx||dy){const len=Math.hypot(dx,dy)||1;move(dx/len*.075,dy/len*.075);}renderWorld(ctx,width,height,player.current,floor,tick.current);const actor=ACTORS.filter(a=>a.floor===floor).find(a=>Math.hypot(a.x-player.current.x,a.y-player.current.y)<1.65)||null;setNearby(old=>old?.id===actor?.id?old:actor);if(Math.floor(tick.current*10)%8===0)setPosition({x:player.current.x,y:player.current.y});raf=requestAnimationFrame(frame);};
     raf=requestAnimationFrame(frame);return()=>{cancelAnimationFrame(raf);observer.disconnect();};
   },[floor,move,mobileDir]);
   useEffect(()=>{const down=(e:KeyboardEvent)=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();keys.current[e.key]=true;if(e.key.toLowerCase()==="e"&&nearby)interact(nearby);if(e.key==="Escape"){setDialog(null);setAnswer(null);}};const up=(e:KeyboardEvent)=>{keys.current[e.key]=false;};window.addEventListener("keydown",down);window.addEventListener("keyup",up);return()=>{window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);};},[nearby,interact]);
   const submitAnswer=()=>{if(!dialog||answer===null)return;if(answer===dialog.correct){if(dialog.questId)finishQuest(dialog.questId,dialog.reward||0);else setDialog({...dialog,lines:[dialog.explanation||"Верно!"]});}else{setToast("Неверно. Попробуй ещё раз — изучи подсказку.");setAnswer(null);}};
-  const changeFloor=(next:number)=>{setFloor(next);player.current={x:next===1?11.2:12.0,y:next===1?8.2:8.8};setToast(next===1?"Главный кампус · этаж 01":"Исследовательский блок · этаж 02");};
+  const changeFloor=(next:number)=>{setFloor(next);player.current={x:next===1?11.2:12.0,y:next===1?8.2:8.8};setPosition(player.current);setToast(next===1?"Главный кампус · этаж 01":"Исследовательский блок · этаж 02");};
   const setDirection=(x:number,y:number)=>setMobileDir({x,y});
   return <div className="academy-page">
     <div className="academy-heading"><div><span className="academy-kicker"><Sparkles size={13}/> NEON ACADEMY / CAMPUS SIMULATION</span><h2>Физическая академия</h2><p>Исследуй кампус, знакомься с учёными и проходи испытания физикой.</p></div><div className="academy-live"><i/> МИР АКТИВЕН</div></div>
-    <div className="academy-stats"><div><span>УРОВЕНЬ</span><b>{String(level).padStart(2,"0")}</b><small>Исследователь</small></div><div><span>ОПЫТ</span><b>{xp}<small> XP</small></b><div className="xp-track"><i style={{width:(xp%100)+"%"}}/></div></div><div><span>КРЕДИТЫ</span><b>{credits.toLocaleString("ru-RU")}</b><small>Академические баллы</small></div><div><span>ЗАДАНИЯ</span><b>{completed.length}<small> / 3</small></b><small>Выполнено</small></div></div>
+    <div className="academy-stats"><div><span>УРОВЕНЬ</span><b>{String(level).padStart(2,"0")}</b><small>Исследователь</small></div><div><span>ОПЫТ</span><b>{xp}<small> XP</small></b><div className="xp-track"><i style={{width:(xp%100)+"%"}}/></div></div><div><span>КРЕДИТЫ</span><b>{credits.toLocaleString("ru-RU")}</b><small>Академические баллы</small></div><div><span>ЗАДАНИЯ</span><b>{completed.length}<small> / 4</small></b><small>Выполнено</small></div></div>
     <div className="academy-layout">
       <section className="game-column">
         <div className="game-frame">
           <div className="game-topline"><span><Compass size={14}/> СЕКТОР: ЦЕНТРАЛЬНЫЙ КАМПУС</span><span className="floor-switch"><button className={floor===1?"active":""} onClick={()=>changeFloor(1)}>01</button><button className={floor===2?"active":""} onClick={()=>changeFloor(2)}>02</button></span></div>
           <canvas ref={canvasRef} className="academy-canvas" aria-label="Изометрическая карта кампуса NEON ACADEMY"/>
-          <div className="game-coords"><span>POS {player.current.x.toFixed(1)} / {player.current.y.toFixed(1)}</span><span>CAM · ISO 2.5D</span></div>
+          <div className="game-coords"><span>POS {position.x.toFixed(1)} / {position.y.toFixed(1)}</span><span>CAM · ISO 2.5D</span></div>
           {nearby&&<button className="interact-prompt" onClick={()=>interact(nearby)}><MessageCircle size={15}/> E · ВЗАИМОДЕЙСТВОВАТЬ <b>{nearby.name}</b></button>}
           <div className="mobile-pad" onPointerLeave={()=>setDirection(0,0)}><button onPointerDown={()=>setDirection(0,-1)} onPointerUp={()=>setDirection(0,0)}><MoveUp/></button><div><button onPointerDown={()=>setDirection(-1,0)} onPointerUp={()=>setDirection(0,0)}><ChevronDown className="turn-left"/></button><button onPointerDown={()=>setDirection(0,1)} onPointerUp={()=>setDirection(0,0)}><MoveUp className="turn-down"/></button><button onPointerDown={()=>setDirection(1,0)} onPointerUp={()=>setDirection(0,0)}><ChevronDown className="turn-right"/></button></div></div>
           <button className="map-toggle" onClick={()=>setShowMap(!showMap)}><Map size={15}/>{showMap?"Скрыть карту":"Карта"}</button>
-          {showMap&&<div className="mini-map"><div className="mini-map-grid"/><span className="map-you">●</span><b>ЦЕНТРАЛЬНЫЙ КАМПУС</b><small>Вы на {floor} этаже</small></div>}
+          {showMap&&<div className="mini-map"><div className="mini-map-grid"/><span className="map-you" style={{left:`${8+(position.x/22)*84}%`,top:`${8+(position.y/18)*72}%`}}>●</span><b>ЦЕНТРАЛЬНЫЙ КАМПУС</b><small>Вы на {floor} этаже</small></div>}
         </div>
         <div className="game-controls"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> перемещение</span><span><kbd>E</kbd> взаимодействие</span><span><kbd>ESC</kbd> закрыть диалог</span></div>
         <div className="academy-toast"><Radio size={14}/>{toast}</div>
