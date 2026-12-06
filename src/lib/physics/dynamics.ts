@@ -1,0 +1,2 @@
+export type Forces={applied:number;friction:number;normal:number;weight:number;net:number;acceleration:number};
+export function calculateForces(mass:number,force:number,mu:number,angleDeg:number,g=9.81):Forces{const a=angleDeg*Math.PI/180;const normal=mass*g*Math.cos(a),friction=mu*normal,weight=mass*g,net=force-friction-mass*g*Math.sin(a);return{applied:force,friction,normal,weight,net,acceleration:net/mass}}

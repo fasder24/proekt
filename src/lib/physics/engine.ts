@@ -1,0 +1,3 @@
+import {projectileState,type KinematicsParams,type PhysicsState} from "./kinematics";
+const DT=1/120;
+export class ProjectileEngine{private accumulator=0;private elapsed=0;private current:PhysicsState;constructor(private params:KinematicsParams){this.current=projectileState(0,params)}reset(params=this.params){this.params=params;this.elapsed=0;this.accumulator=0;this.current=projectileState(0,params);return this.current}step(delta:number,scale=1){this.accumulator+=Math.min(delta,.1)*scale;while(this.accumulator>=DT){this.elapsed+=DT;this.accumulator-=DT;this.current=projectileState(this.elapsed,this.params);if(this.current.y<=0&&this.elapsed>.05){this.current={...this.current,y:0};break}}return this.current}get state(){return this.current}get time(){return this.elapsed}}

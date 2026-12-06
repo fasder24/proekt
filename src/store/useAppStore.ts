@@ -1,0 +1,6 @@
+import {create} from "zustand";
+import {persist} from "zustand/middleware";
+type Progress={solved:number;correct:number;streak:number;lastStudyDate:string;topicAccuracy:Record<string,number>};
+type Store={progress:Progress;theme:"dark"|"light";markAnswer:(topic:string,correct:boolean)=>void;setTheme:(theme:"dark"|"light")=>void;resetProgress:()=>void};
+const empty:Progress={solved:0,correct:0,streak:0,lastStudyDate:"",topicAccuracy:{}};
+export const useAppStore=create<Store>()(persist((set)=>({progress:empty,theme:"dark",markAnswer:(topic,correct)=>set(s=>{const today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10),p=s.progress,streak=p.lastStudyDate===today?p.streak:p.lastStudyDate===yesterday?p.streak+1:1;const old=p.topicAccuracy[topic]??0;const topicAccuracy={...p.topicAccuracy,[topic]:Math.round((old*p.solved+(correct?100:0))/(p.solved+1))};return{progress:{solved:p.solved+1,correct:p.correct+Number(correct),streak,lastStudyDate:today,topicAccuracy}}}),setTheme:theme=>set({theme}),resetProgress:()=>set({progress:empty})}),{name:"fizlab-ege-v1"}));

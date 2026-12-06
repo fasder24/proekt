@@ -1,0 +1,3 @@
+import type {ButtonHTMLAttributes} from "react";import {cn} from "../../lib/cn";
+type Props=ButtonHTMLAttributes<HTMLButtonElement>&{variant?:"default"|"outline"|"ghost"};
+export function Button({className,variant="default",...props}:Props){return <button className={cn("inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan disabled:pointer-events-none disabled:opacity-50",variant==="default"?"bg-cyan text-ink hover:brightness-110":variant==="outline"?"border border-line bg-panel text-white hover:border-cyan":"text-muted hover:bg-panel",className)} {...props}/>}

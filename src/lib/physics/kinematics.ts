@@ -1,0 +1,5 @@
+export type KinematicsParams={speed:number;angleDeg:number;gravity:number;drag:boolean;mass:number};
+export type PhysicsState={time:number;x:number;y:number;vx:number;vy:number;ax:number;ay:number;kinetic:number;potential:number;total:number};
+export function projectileRange(v:number,a:number,g=9.81){return v*v*Math.sin(2*a*Math.PI/180)/g}
+export function projectileState(t:number,p:KinematicsParams):PhysicsState{const a=p.angleDeg*Math.PI/180;const vx0=p.speed*Math.cos(a),vy0=p.speed*Math.sin(a);const ax=p.drag?-0.018*vx0:0,ay=-p.gravity;const vx=vx0+ax*t,vy=vy0+ay*t,x=vx0*t+.5*ax*t*t,y=Math.max(0,vy0*t+.5*ay*t*t);const kinetic=.5*p.mass*(vx*vx+vy*vy),potential=p.mass*p.gravity*y;return{time:t,x,y,vx,vy,ax,ay,kinetic,potential,total:kinetic+potential}}
+export function inclineAcceleration(mu:number,angle:number,g=9.81){const a=angle*Math.PI/180;return g*(Math.sin(a)-mu*Math.cos(a))}

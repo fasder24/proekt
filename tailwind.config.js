@@ -1,0 +1,1 @@
+export default {darkMode:["class"],content:["./index.html","./src/**/*.{ts,tsx}"],theme:{extend:{colors:{ink:"#080d16",panel:"#101a29",line:"#22334a",cyan:"#54d6e8",electric:"#7c9cff",muted:"#91a3ba"},fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}},plugins:[]};

@@ -1,0 +1,3 @@
+export type Energy={kinetic:number;potential:number;total:number};
+export function springEnergy(x:number,v:number,m:number,k:number):Energy{const kinetic=.5*m*v*v,potential=.5*k*x*x;return{kinetic,potential,total:kinetic+potential}}
+export function pendulumEnergy(angle:number,omega:number,length:number,mass:number,g=9.81):Energy{const kinetic=.5*mass*(length*omega)**2,potential=mass*g*length*(1-Math.cos(angle));return{kinetic,potential,total:kinetic+potential}}

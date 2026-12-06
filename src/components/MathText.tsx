@@ -1,0 +1,2 @@
+import {useMemo} from "react";import katex from "katex";
+export default function MathText({formula,display=false}:{formula:string;display?:boolean}){const html=useMemo(()=>katex.renderToString(formula,{throwOnError:false,displayMode:display}),[formula,display]);return <span className={display?"math-block":"math-inline"} dangerouslySetInnerHTML={{__html:html}}/>}
