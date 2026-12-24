@@ -3,13 +3,14 @@ import {Check,ChevronLeft,ChevronRight,Clock3,Lightbulb,RotateCcw,Shuffle,Play,F
 import {tasks} from "../../data/tasks";
 import {useAppStore} from "../../store/useAppStore";
 import MathText from "../../components/MathText";
-import {Link} from "react-router-dom";
+import {Link,useLocation} from "react-router-dom";
 
 type Mode="practice"|"exam";
 type Answers=Record<string,number>;
 const EXAM_SECONDS=15*60;
 
 export default function EgePage(){
+  const location=useLocation();
   const [topic,setTopic]=useState("Все темы");
   const [level,setLevel]=useState("Любой уровень");
   const [index,setIndex]=useState(0);
@@ -21,6 +22,12 @@ export default function EgePage(){
   const [showHint,setShowHint]=useState(false);
   const mark=useAppStore(s=>s.markAnswer);
   const list=useMemo(()=>tasks.filter(t=>(topic==="Все темы"||t.topic===topic)&&(level==="Любой уровень"||String(t.level)===level)),[topic,level]);
+  useEffect(()=>{
+    const taskId=(location.state as {taskId?:string}|null)?.taskId;
+    if(!taskId)return;
+    const target=list.findIndex(item=>item.id===taskId);
+    if(target>=0)setIndex(target);
+  },[location.key,list]);
   const task=list[index];
   const selected=task?answers[task.id]:undefined;
   const answered=task?selected!==undefined:false;
