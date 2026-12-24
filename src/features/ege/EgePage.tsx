@@ -3,13 +3,14 @@ import {Check,ChevronLeft,ChevronRight,Clock3,Lightbulb,RotateCcw,Shuffle,Play,F
 import {tasks} from "../../data/tasks";
 import {useAppStore} from "../../store/useAppStore";
 import MathText from "../../components/MathText";
-import {Link} from "react-router-dom";
+import {Link,useLocation} from "react-router-dom";
 
 type Mode="practice"|"exam";
 type Answers=Record<string,number>;
 const EXAM_SECONDS=15*60;
 
 export default function EgePage(){
+  const location=useLocation();
   const [topic,setTopic]=useState("Все темы");
   const [level,setLevel]=useState("Любой уровень");
   const [index,setIndex]=useState(0);
@@ -21,6 +22,12 @@ export default function EgePage(){
   const [showHint,setShowHint]=useState(false);
   const mark=useAppStore(s=>s.markAnswer);
   const list=useMemo(()=>tasks.filter(t=>(topic==="Все темы"||t.topic===topic)&&(level==="Любой уровень"||String(t.level)===level)),[topic,level]);
+  useEffect(()=>{
+    const taskId=(location.state as {taskId?:string}|null)?.taskId;
+    if(!taskId)return;
+    const target=list.findIndex(item=>item.id===taskId);
+    if(target>=0)setIndex(target);
+  },[location.key,list]);
   const task=list[index];
   const selected=task?answers[task.id]:undefined;
   const answered=task?selected!==undefined:false;
@@ -41,19 +48,22 @@ export default function EgePage(){
   useEffect(()=>{
     const onKey=(event:KeyboardEvent)=>{
       if(!task||finished)return;
-      if(["1","2","3","4"].includes(event.key)&&!answered){
+      const target=event.target as HTMLElement|null;
+      if(target&&(target.isContentEditable||["INPUT","TEXTAREA","SELECT","BUTTON"].includes(target.tagName)))return;
+      if(["1","2","3","4"].includes(event.key)&&!answered&&(mode!=="exam"||examActive)){
         const n=Number(event.key)-1;
         if(n<task.answers.length)choose(n);
       }
       if(event.key==="ArrowRight"&&answered)go(1);
       if(event.key==="ArrowLeft")go(-1);
+      if(event.key==="Escape")setShowHint(false);
     };
     window.addEventListener("keydown",onKey);
     return ()=>window.removeEventListener("keydown",onKey);
   });
 
   function choose(n:number){
-    if(!task||answered||finished)return;
+    if(!task||answered||finished||(mode==="exam"&&!examActive))return;
     setAnswers(a=>({...a,[task.id]:n}));
     mark(task.topic,n===task.correctIndex);
   }
@@ -128,7 +138,7 @@ export default function EgePage(){
       <div className="actions ege-bottom-actions">
         <button className="btn secondary" onClick={shuffle}><Shuffle size={15}/> Случайная задача</button>
         <button className="btn secondary" onClick={()=>restart("practice")}><RotateCcw size={15}/> Сбросить тренировку</button>
-        <span className="keyboard-hint"><Keyboard size={13}/> 1–4 — ответ · ← → — навигация</span>
+        <span className="keyboard-hint"><Keyboard size={13}/> 1–4 — ответ · ← → — навигация · Esc — скрыть подсказку</span>
         {answeredCount===list.length&&<button className="btn primary" onClick={()=>setFinished(true)}>Итоги сессии <Flag size={15}/></button>}
       </div>
     </>}

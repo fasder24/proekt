@@ -82,3 +82,52 @@
 .keyboard-hint,.session-stat small{color:#a18d66}
 .session-stat{border-color:#5a482b}
 .session-stat b,.result-score{color:#d5b87d}
+
+
+/* Interaction and accessibility polish — consistent muted black / antique gold */
+:root{--gold:#b3975d;--gold-soft:#8f7749;--gold-bright:#d0b477;--ink:#090806;--surface:#13100b;--line:#302719}
+html{scroll-behavior:smooth}
+button,a,input,select{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c1a568;outline-offset:3px}
+.btn,.nav-link,.quick,.answers button,.question-nav button,.module-tabs button,.mode-switch button,.icon-button{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:not(:disabled):active,.answers button:not(:disabled):active,.question-nav button:active{transform:translateY(1px)}
+.btn.primary{background:#a98d53;color:#171208;box-shadow:0 3px 14px #a98d5318}
+.btn.primary:hover:not(:disabled){background:#c1a66a;box-shadow:0 5px 18px #a98d5330}
+.answers button:focus-visible,.question-nav button:focus-visible{outline-color:#d0b477}
+.answers button.correct{border-color:#718654;background:#1b291b;color:#d8e5c4}
+.answers button.wrong{border-color:#946448;background:#2a1d16;color:#e8c4a5}
+.explanation{color:#d7c9a9}
+.session-result .result-track,.ege-progress .result-track{background:#302719}
+.physics-canvas{background:#100d09}
+.hud span{background:#100d09ee;border-color:#4a3b24;color:#b9a77f}
+.hud b{color:#e6d7b7}
+.chart .recharts-cartesian-grid line{stroke:#302719}
+.chart .recharts-text{fill:#a8956e}
+.chart .recharts-tooltip-wrapper{outline:none}
+.filter-row select:focus,.module-tabs button:focus-visible{border-color:#b3975d}
+.search:focus-within{border-color:#a98d53;box-shadow:0 0 0 3px #a98d5318}
+.search input::placeholder{color:#786b50}
+.metric,.panel,.formula-card,.quick,.ege-modebar,.ege-filters,.ege-progress,.sim-controls{box-shadow:0 8px 28px #00000018}
+.metric:hover,.quick:hover,.formula-card:hover{border-color:#5a482b}
+.quick:hover{transform:translateY(-2px)}
+.sidebar .nav-link.active{background:linear-gradient(90deg,#2b2112,#1a150d)}
+.sidebar-note{letter-spacing:.4px}
+.page-stack{animation:page-in .28s ease both}
+@keyframes page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+ .topbar{gap:8px}
+ .system-status{white-space:nowrap}
+ .ege-modebar{gap:8px}
+ .mode-switch{width:100%}
+ .mode-switch button{flex:1;justify-content:center}
+ .exam-timer{margin-right:auto}
+ .question-nav{gap:5px}
+ .question-nav button{width:32px;height:32px}
+ .actions{flex-wrap:wrap}
+ .session-result{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .page-stack{animation:none}
+ .btn,.nav-link,.quick,.answers button,.question-nav button,.module-tabs button,.mode-switch button,.icon-button{transition:none}
+}
