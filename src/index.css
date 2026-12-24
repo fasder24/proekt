@@ -58,3 +58,27 @@
  .question-actions{width:100%}
  .question-actions button{flex:1}
 }
+
+/* EGE controls follow the restrained PhysLab black-and-antique-gold palette */
+.ege-modebar,.ege-filters,.ege-progress{border-color:#493a23;background:#13100b}
+.mode-switch button{color:#aa9a79}
+.mode-switch button.selected{background:#282012;border-color:#987b45;color:#e1c88f}
+.exam-timer{color:#b9a77f}
+.exam-timer b{color:#e6dcc6}
+.ege-filters label,.ege-progress>div:first-child{color:#a18c62}
+.ege-filters select{background:#17130d;border-color:#4a3b24;color:#d4c39d}
+.ege-progress b{color:#dfcca2}
+.result-track{background:#302719}
+.question-nav button{background:#17130d;border-color:#4a3b24;color:#b19e78}
+.question-nav button.current{border-color:#c1a36a;color:#f0dfb8}
+.question-nav button.done{background:#1c2a20;border-color:#56734d;color:#c4d9aa}
+.hint-area{background:#17130d;border-color:#493a23}
+.hint-area p{color:#c0b18e}
+.answer-correct{background:#17251a;border-color:#61794a}
+.answer-incorrect{background:#2a1d16;border-color:#8b6041}
+.mode-notice,.result-accuracy{color:#d7bd84}
+.session-result h2{color:#e9e1d0}
+.session-result p,.empty-state p{color:#b3a484}
+.keyboard-hint,.session-stat small{color:#a18d66}
+.session-stat{border-color:#5a482b}
+.session-stat b,.result-score{color:#d5b87d}
