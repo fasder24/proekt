@@ -41,19 +41,22 @@ export default function EgePage(){
   useEffect(()=>{
     const onKey=(event:KeyboardEvent)=>{
       if(!task||finished)return;
-      if(["1","2","3","4"].includes(event.key)&&!answered){
+      const target=event.target as HTMLElement|null;
+      if(target&&(target.isContentEditable||["INPUT","TEXTAREA","SELECT","BUTTON"].includes(target.tagName)))return;
+      if(["1","2","3","4"].includes(event.key)&&!answered&&(mode!=="exam"||examActive)){
         const n=Number(event.key)-1;
         if(n<task.answers.length)choose(n);
       }
       if(event.key==="ArrowRight"&&answered)go(1);
       if(event.key==="ArrowLeft")go(-1);
+      if(event.key==="Escape")setShowHint(false);
     };
     window.addEventListener("keydown",onKey);
     return ()=>window.removeEventListener("keydown",onKey);
   });
 
   function choose(n:number){
-    if(!task||answered||finished)return;
+    if(!task||answered||finished||(mode==="exam"&&!examActive))return;
     setAnswers(a=>({...a,[task.id]:n}));
     mark(task.topic,n===task.correctIndex);
   }
@@ -128,7 +131,7 @@ export default function EgePage(){
       <div className="actions ege-bottom-actions">
         <button className="btn secondary" onClick={shuffle}><Shuffle size={15}/> Случайная задача</button>
         <button className="btn secondary" onClick={()=>restart("practice")}><RotateCcw size={15}/> Сбросить тренировку</button>
-        <span className="keyboard-hint"><Keyboard size={13}/> 1–4 — ответ · ← → — навигация</span>
+        <span className="keyboard-hint"><Keyboard size={13}/> 1–4 — ответ · ← → — навигация · Esc — скрыть подсказку</span>
         {answeredCount===list.length&&<button className="btn primary" onClick={()=>setFinished(true)}>Итоги сессии <Flag size={15}/></button>}
       </div>
     </>}
