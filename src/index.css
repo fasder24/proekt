@@ -131,3 +131,106 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .page-stack{animation:none}
  .btn,.nav-link,.quick,.answers button,.question-nav button,.module-tabs button,.mode-switch button,.icon-button{transition:none}
 }
+
+
+/* PhysLab — dark green monochrome theme */
+:root{color-scheme:dark;--green-bg:#07110c;--green-sidebar:#091710;--green-surface:#0d1b13;--green-card:#102017;--green-card-2:#13251a;--green-line:#263d2d;--green-line-soft:#1b3022;--green-accent:#789b7b;--green-accent-strong:#91b195;--green-accent-dim:#496c50;--green-text:#e0e9df;--green-muted:#91a493}
+html,body{background:var(--green-bg);color:var(--green-text)}
+.sidebar{background:var(--green-sidebar);border-color:var(--green-line)}
+.brand-icon,.sidebar-bottom>span,.profile-symbol{background:#12251a;border-color:#35543c;color:var(--green-accent-strong)}
+.brand small,.nav-caption,.eyebrow,.overline,.subtle{color:#829987}
+.nav-link{color:#a1b1a3}
+.nav-link:hover,.nav-link.active{color:#e0e9df;background:#14271a;border-color:#36513b}
+.nav-link.active{box-shadow:inset 2px 0 var(--green-accent)}
+.nav-link svg,.nav-link.active svg{color:#91ad93}
+.sidebar-note{background:#101f15;border-color:#2b4330;color:#bdcbbd}
+.sidebar-note i{background:#789b7b;box-shadow:0 0 8px #789b7b55}
+.sidebar-note small,.sidebar-bottom small{color:#819584}
+.sidebar-bottom{border-color:var(--green-line)}
+.main-area{color:var(--green-text)}
+.topbar{border-color:var(--green-line)}
+.system-status{color:#a4b7a5;border-color:#344b38}
+.hero-panel{border-color:#304b36;background:radial-gradient(ellipse at 78% 35%,#1b3522 0%,transparent 44%),linear-gradient(120deg,#132319,#0b1710 70%,#14251a)}
+.hero-panel:after{background-image:linear-gradient(#729477 1px,transparent 1px),linear-gradient(90deg,#729477 1px,transparent 1px);opacity:.07}
+.hero-copy h2 em{color:var(--green-accent-strong)}
+.hero-copy p,.page-heading p{color:#a0b1a1}
+.hero-atom{color:#b7cdb8}
+.hero-atom div{border-color:#8aaa8b44}
+.hero-atom svg{background:radial-gradient(circle at 35% 30%,#c2d5c1,#54775a 75%);color:#102017;box-shadow:0 0 35px #6e967444}
+.hero-atom small,.hero-foot{color:#91aa93}
+.metric,.panel,.formula-card,.quick,.ege-modebar,.ege-filters,.ege-progress,.sim-controls,.search{background:var(--green-surface);border-color:var(--green-line)}
+.metric span,.metric span svg{color:#9bb39c}
+.metric b,.panel h3,.formula-card h3{color:#e0e9df}
+.metric small,.formula-card small{color:#829786}
+.btn.primary{background:#789b7b;color:#0b160e;box-shadow:0 3px 14px #789b7b18}
+.btn.primary:hover:not(:disabled){background:#91b195;box-shadow:0 5px 18px #789b7b25}
+.btn.secondary{background:#17291c;border-color:#354d39;color:#d0ddd0}
+.btn.secondary:hover{border-color:#5b7b60;background:#1b3021}
+.text-link{color:#9ab79c}
+.track,.result-track{background:#203527}
+.track i,.result-track i{background:linear-gradient(90deg,#496c50,#91b195)}
+.daily{background:radial-gradient(circle at 100% 0,#1b3522,transparent 54%),var(--green-surface)}
+.daily>strong{color:#203b27}
+.quick{border-color:var(--green-line)}
+.quick>i{background:#1b3021;color:#9ab79c}
+.quick small{color:#879b89}
+.module-tabs button,.filter-row select{background:#102017;border-color:#304a36;color:#a6b6a7}
+.module-tabs button.selected{color:#b8d0b9;border-color:#58795d;background:#172d1d}
+.canvas-wrap,.physics-canvas{background:#0b1710}
+.hud span{background:#0b1710ee;border-color:#314a36;color:#a4b7a5}
+.hud b{color:#e0e9df}
+.sim-controls{background:var(--green-surface);border-color:var(--green-line)}
+.control-head,.control{border-color:var(--green-line)}
+.control>div{color:#bdcbbd}
+.control input[type=number]{background:#09150e;border-color:#354d39;color:#b1cbb2}
+.control input[type=range],.toggle input{accent-color:#789b7b}
+.control small,.control-head small{color:#849a87}
+.derived{background:#14271a;border-color:#36513b}
+.derived span,.derived small{color:#9bb09d}
+.derived b{color:#b4cdb5}
+.ege-modebar,.ege-filters,.ege-progress{background:var(--green-surface);border-color:var(--green-line)}
+.mode-switch button{color:#a1b2a2}
+.mode-switch button.selected{background:#172d1d;border-color:#527457;color:#b5cfb6}
+.exam-timer{color:#a8b9a9}
+.exam-timer b,.session-result h2{color:#e0e9df}
+.exam-timer small,.ege-filters label,.ege-progress>div:first-child{color:#91a694}
+.ege-filters select{background:#102017;border-color:#354d39;color:#d0ddd0}
+.ege-progress b{color:#d5e1d5}
+.question{background:var(--green-surface);border-color:var(--green-line)}
+.question-meta{color:#a4c0a6}
+.question-meta span{background:#1a3020}
+.question-meta small{color:#8ca18e}
+.question-nav button{background:#13241a;border-color:#354d39;color:#a5b6a6}
+.question-nav button.current{border-color:#789b7b;color:#d0e0d0;box-shadow:0 0 0 1px #789b7b22}
+.question-nav button.done{background:#1b3021;border-color:#55765b;color:#b6d0b8}
+.answers button{background:#13231a;border-color:#304735;color:#c3d0c4}
+.answers button:hover:not(:disabled){border-color:#789b7b}
+.answers button i{background:#203527;color:#b1cbb2}
+.answers button.correct,.answer-correct{border-color:#557b5d;background:#172b1c;color:#c6ddc8}
+.answers button.wrong,.answer-incorrect{border-color:#78564d;background:#2a211c;color:#e0c3b9}
+.explanation{background:#14271a;border-color:#36513b;color:#cfddcf}
+.hint-area{background:#122219;border-color:#304735}
+.hint-area p,.session-result p,.empty-state p{color:#a8b9a9}
+.mode-notice,.result-accuracy{color:#b5cfb6}
+.result-score,.session-stat b{color:#b5cfb6}
+.result-score small,.session-stat small,.keyboard-hint{color:#91a694}
+.session-stat{border-color:#3a5540}
+.search{border-color:#354d39}
+.search input{color:#e0e9df}
+.search input::placeholder{color:#829786}
+.profile-banner{background:linear-gradient(110deg,#14271a,#0e1b13);border-color:#36513b}
+.profile-banner>b{background:#203b27;color:#c0d6c1}
+.setting,.control-head{border-color:var(--green-line)}
+.setting b{color:#d5e1d5}
+.setting small{color:#91a694}
+.setting .actions button{background:#13241a;border-color:#354d39;color:#b6c6b7}
+.setting .actions button.selected{border-color:#66896b;color:#c0d7c1;background:#172d1d}
+.icon-button{background:#14271a;border-color:#36513b;color:#a9c5ab}
+.answers button:focus-visible,.question-nav button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#91b195}
+.search:focus-within{border-color:#789b7b;box-shadow:0 0 0 3px #789b7b18}
+.metric:hover,.quick:hover,.formula-card:hover{border-color:#496c50}
+.sidebar .nav-link.active{background:linear-gradient(90deg,#172d1d,#101f15)}
+.chart .recharts-cartesian-grid line{stroke:#263d2d}
+.chart .recharts-text{fill:#9bb09d}
+.chart .recharts-tooltip-wrapper{outline:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
