@@ -85,7 +85,7 @@
 
 
 /* Interaction and accessibility polish — consistent muted black / antique gold */
-:root{color-scheme:dark;--gold:#b3975d;--gold-soft:#8f7749;--gold-bright:#d0b477;--ink:#090806;--surface:#13100b;--line:#302719}
+:root{--gold:#b3975d;--gold-soft:#8f7749;--gold-bright:#d0b477;--ink:#090806;--surface:#13100b;--line:#302719}
 html{scroll-behavior:smooth}
 button,a,input,select{ -webkit-tap-highlight-color:transparent }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c1a568;outline-offset:3px}
